@@ -13,13 +13,17 @@ service cloud.firestore {
       allow create: if admin() || (boot() && request.auth.uid == uid && request.resource.data.role == 'admin');
       allow update, delete: if admin() && request.auth.uid != uid;
     }
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
     match /products/{id} {
       allow read: if true;
       allow create, update: if right('pe');
       allow delete: if right('pd');
     }
     match /orders/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['name','phone','addr','items','total','st','at'])
+      allow create: if request.resource.data.keys().hasOnly(['name','phone','addr','zone','fee','items','total','st','at'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 100
         && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
         && request.resource.data.addr is string && request.resource.data.addr.size() <= 300
