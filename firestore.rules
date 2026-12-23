@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // E-mail du premier administrateur (compte créé dans Firebase Authentication). Il crée son profil à la première connexion.
-    function boot() { return request.auth != null && request.auth.token.email == 'admin@votre-domaine.com'; }
+    function boot() { return request.auth != null && request.auth.token.email == 'san.issouf1@gmail.com'; }
     function me() { return get(/databases/$(database)/documents/staff/$(request.auth.uid)).data; }
     function active() { return request.auth != null && exists(/databases/$(database)/documents/staff/$(request.auth.uid)) && me().st == 'Actif'; }
     function admin() { return active() && me().role == 'admin'; }
